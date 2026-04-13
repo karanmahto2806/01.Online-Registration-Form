@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Registration System</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jQuery CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <h1>Create<br/>Account</h1>
+        <p>Join thousands of users. Fill in the form with accurate details to get started instantly.</p>
+      </div>
+      <div class="steps">
+        <div class="step active" id="step-indicator-1">
+          <span class="step-num">01</span>
+          <span class="step-label">Personal Info</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" id="step-indicator-2">
+          <span class="step-num">02</span>
+          <span class="step-label">Account Setup</span>
+        </div>
+        <div class="step-divider"></div>
+        <div class="step" id="step-indicator-3">
+          <span class="step-num">03</span>
+          <span class="step-label">Confirm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel / Form -->
+    <div class="right-panel">
+      <div class="form-card">
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+
+        <form id="registrationForm" novalidate>
+
+          <!-- STEP 1: Personal Info -->
+          <div class="form-step" id="step1">
+            <h2 class="step-title">Personal Information</h2>
+
+            <div class="field-row">
+              <div class="field-group" id="group-firstName">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" name="firstName" placeholder="e.g. Aman" autocomplete="off"/>
+                <span class="error-msg" id="err-firstName"></span>
+                <span class="success-tick" id="tick-firstName">✔</span>
+              </div>
+              <div class="field-group" id="group-lastName">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" name="lastName" placeholder="e.g. Kumar" autocomplete="off"/>
+                <span class="error-msg" id="err-lastName"></span>
+                <span class="success-tick" id="tick-lastName">✔</span>
+              </div>
+            </div>
+
+            <div class="field-group" id="group-email">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="off"/>
+              <span class="error-msg" id="err-email"></span>
+              <span class="success-tick" id="tick-email">✔</span>
+            </div>
+
+            <div class="field-group" id="group-phone">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 9876543210" autocomplete="off"/>
+              <span class="error-msg" id="err-phone"></span>
+              <span class="success-tick" id="tick-phone">✔</span>
+            </div>
+
+            <div class="field-group" id="group-dob">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob"/>
+              <span class="error-msg" id="err-dob"></span>
+              <span class="success-tick" id="tick-dob">✔</span>
+            </div>
+
+            <button type="button" class="btn-next" id="nextToStep2">Next Step →</button>
+          </div>
+
+          <!-- STEP 2: Account Setup -->
+          <div class="form-step hidden" id="step2">
+            <h2 class="step-title">Account Setup</h2>
+
+            <div class="field-group" id="group-username">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" placeholder="choose a unique username" autocomplete="off"/>
+              <span class="error-msg" id="err-username"></span>
+              <span class="success-tick" id="tick-username">✔</span>
+            </div>
+
+            <div class="field-group" id="group-password">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="password" name="password" placeholder="Min 8 chars, 1 number, 1 symbol" autocomplete="off"/>
+                <button type="button" class="toggle-pw" id="togglePassword">👁</button>
+              </div>
+              <div class="strength-bar" id="strengthBar">
+                <div class="strength-fill" id="strengthFill"></div>
+              </div>
+              <span class="strength-label" id="strengthLabel"></span>
+              <span class="error-msg" id="err-password"></span>
+              <span class="success-tick" id="tick-password">✔</span>
+            </div>
+
+            <div class="field-group" id="group-confirmPassword">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="input-wrap">
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="off"/>
+                <button type="button" class="toggle-pw" id="toggleConfirmPassword">👁</button>
+              </div>
+              <span class="error-msg" id="err-confirmPassword"></span>
+              <span class="success-tick" id="tick-confirmPassword">✔</span>
+            </div>
+
+            <div class="field-group" id="group-gender">
+              <label>Gender</label>
+              <div class="radio-group">
+                <label class="radio-label"><input type="radio" name="gender" value="male"/> Male</label>
+                <label class="radio-label"><input type="radio" name="gender" value="female"/> Female</label>
+                <label class="radio-label"><input type="radio" name="gender" value="other"/> Other</label>
+              </div>
+              <span class="error-msg" id="err-gender"></span>
+            </div>
+
+            <div class="field-group" id="group-country">
+              <label for="country">Country</label>
+              <select id="country" name="country">
+                <option value="">-- Select Country --</option>
+                <option value="india">India</option>
+                <option value="usa">United States</option>
+                <option value="uk">United Kingdom</option>
+                <option value="canada">Canada</option>
+                <option value="australia">Australia</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="error-msg" id="err-country"></span>
+              <span class="success-tick" id="tick-country">✔</span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-back" id="backToStep1">← Back</button>
+              <button type="button" class="btn-next" id="nextToStep3">Next Step →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Confirm -->
+          <div class="form-step hidden" id="step3">
+            <h2 class="step-title">Review & Submit</h2>
+            <div class="summary-box" id="summaryBox"></div>
+
+            <div class="field-group terms-group" id="group-terms">
+              <label class="checkbox-label">
+                <input type="checkbox" id="terms" name="terms"/>
+                I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+              </label>
+              <span class="error-msg" id="err-terms"></span>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-back" id="backToStep2">← Back</button>
+              <button type="submit" class="btn-submit" id="submitBtn">Register Now ✦</button>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- Success Screen -->
+        <div class="success-screen hidden" id="successScreen">
+          <div class="success-icon">🎉</div>
+          <h2>Registration Successful!</h2>
+          <p>Welcome aboard! Your account has been created successfully.</p>
+          <button class="btn-next" onclick="location.reload()">Register Another</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
